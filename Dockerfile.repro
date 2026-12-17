@@ -1,0 +1,14 @@
+# Clean-room reproducible build and proof check for loanr (Linux x86_64).
+# Expected build/loanr.so SHA-256: e9df355e044673e8e33c58b80bab2859d8c38730b11fb3e041b1e21ecd973249
+FROM ubuntu:24.04
+ARG DEBIAN_FRONTEND=noninteractive
+ENV EXPECTED_SHA256="e9df355e044673e8e33c58b80bab2859d8c38730b11fb3e041b1e21ecd973249"
+ENV ELAN_HOME="/root/.elan"
+ENV PATH="${ELAN_HOME}/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+RUN apt-get update && apt-get install -y --no-install-recommends bash ca-certificates coreutils curl git python3 clang lld && rm -rf /var/lib/apt/lists/*
+WORKDIR /workspace
+COPY lean-toolchain ./
+RUN curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat lean-toolchain)"
+COPY . .
+RUN ./build.sh && echo "$EXPECTED_SHA256  build/loanr.so" | sha256sum -c -
+CMD ["bash", "-lc", "./scripts/check-proofs.sh && sha256sum build/loanr.so"]

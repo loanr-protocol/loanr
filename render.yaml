@@ -1,0 +1,22 @@
+# Render background worker for the loanr liquidation bot (keeper/).
+services:
+  - type: worker
+    name: loanr-keeper
+    runtime: node
+    plan: starter
+    region: virginia
+    branch: main
+    rootDir: keeper
+    buildCommand: npm ci
+    startCommand: bash -c 'umask 077 && printf "%s" "$KEEPER_KEYPAIR_JSON" > /tmp/keeper.json && export KEEPER_KEYPAIR=/tmp/keeper.json KEEPER_LOG=/dev/stdout KEEPER_DIR=/tmp && exec node bot.mjs'
+    envVars:
+      - key: RPC_URLS
+        value: https://solana-rpc.publicnode.com,https://solana.publicnode.com,https://solana.api.pocket.network,https://api.mainnet-beta.solana.com
+      - key: GPA_RPC_URLS
+        value: https://solana.api.pocket.network,https://api.mainnet-beta.solana.com,https://solana.api.pocket.network
+      - key: SCAN_MS
+        value: "12000"
+      - key: PYTH_PROXY_URL
+        value: ""
+      - key: KEEPER_KEYPAIR_JSON
+        sync: false

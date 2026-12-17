@@ -1,0 +1,16 @@
+name = "loanr"
+version = "0.1.0"
+defaultTargets = ["Loanr"]
+
+# Lean 4 -> sBPF compiler and runtime model (third-party toolchain, Apache-2.0).
+[[require]]
+name = "lean-svm"
+git = "https://github.com/aeyakovenko/lean-svm"
+rev = "2d2d36277b67a4034da9e7b2458cb406206fc1a9"
+
+[[lean_lib]]
+name = "Loanr"
+
+# Proofs about the program's own Lean code. Not part of the deployed binary.
+[[lean_lib]]
+name = "LoanrProofs"

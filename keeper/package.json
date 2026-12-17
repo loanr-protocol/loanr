@@ -1,0 +1,22 @@
+{
+  "name": "loanr-keeper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open liquidation bot (keeper) for the loanr lending market",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node bot.mjs",
+    "test": "node test_local.mjs",
+    "wire-check": "node wire_check.mjs"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0"
+  },
+  "devDependencies": {
+    "@solana/kit": "^8.6.0",
+    "litesvm": "^1.6.4"
+  }
+}

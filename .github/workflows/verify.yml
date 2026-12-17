@@ -1,0 +1,85 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  EXPECTED_SHA256: e9df355e044673e8e33c58b80bab2859d8c38730b11fb3e041b1e21ecd973249
+  EXPECTED_THEOREMS: 389
+
+jobs:
+  build-and-test:
+    name: Build, LiteSVM tests, on-chain hash
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build loanr.so and check its SHA-256
+        run: |
+          ./build.sh
+          echo "$EXPECTED_SHA256  build/loanr.so" | sha256sum -c -
+
+      - name: Trimmed SHA-256 (Lean Client style)
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          b = open("build/loanr.so", "rb").read()
+          t = b.rstrip(b"\x00")
+          h = hashlib.sha256(t).hexdigest()
+          print(h, len(t))
+          assert h == "2535fa06a1dfeaaa8899098cc92e9184ee69cbdc6b9ef038893747e8d3f3fdd1", h
+          PY
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust LiteSVM tests
+        working-directory: tests
+        run: ./run.sh | tee ../tests-output.txt
+
+      - name: Check the test summary
+        run: grep -q '^135 passed, 0 failed$' tests-output.txt
+
+      - name: Compare the live mainnet program with the published hash
+        run: python3 scripts/verify-onchain.py
+
+      - name: sBPF binary audit
+        run: python3 scripts/audit-binary.py build/loanr.so
+
+  proofs:
+    name: Lean proofs and axiom audit
+    # Heavy (about 11 GB of memory), so it runs only when started by hand.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # The proof build peaks near 11 GB of memory in one file (InitVaults.lean).
+      - name: Add swap for the proof build
+        run: |
+          sudo fallocate -l 12G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -g
+
+      - name: Build proofs and audit axioms
+        run: ./scripts/check-proofs.sh | tee proofs-output.txt
+
+      - name: Check the theorem count
+        run: 'grep -q "^OK: ${EXPECTED_THEOREMS} theorems, 0 sorryAx$" proofs-output.txt'

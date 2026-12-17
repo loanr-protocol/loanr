@@ -1,0 +1,31 @@
+loanr sBPF binary audit
+file: build/loanr.so
+PASS  file size: 29144 bytes (expected 29144)
+PASS  sha256: e9df355e044673e8e33c58b80bab2859d8c38730b11fb3e041b1e21ecd973249
+PASS  ELF magic
+PASS  ELF64 little endian
+PASS  type DYN: e_type=3
+PASS  machine BPF: e_machine=247
+      entry 0x100000000, e_flags 0x3 (sBPF version 3)
+sections:
+  [0] (none)     NULL      flags -   off 0x0 size 0x0 (0)
+  [1] .text      PROGBITS  flags AX  off 0x78 size 0x7088 (28808)
+  [2] .shstrtab  STRTAB    flags -   off 0x7100 size 0x11 (17)
+PASS  no writable allocated sections (.data, .bss, .rodata globals): writable allocated: none
+PASS  no relocation sections: none
+PASS  no dynamic section
+program headers:
+  [0] LOAD     flags E   off 0x78 vaddr 0x100000000 filesz 0x7088 memsz 0x7088
+PASS  one LOAD segment, not writable, no zero-filled tail: LOAD segments 1, writable or extended 0
+calls in .text:
+  lddw instructions skipped (16 bytes): 159
+  internal calls (src=1): 191
+  indirect calls (callx): 0
+  exit instructions: 149
+  syscall call sites: 2, distinct syscalls: 2
+    sol_get_clock_sysvar     hash 0xd56b5fe9  sites: .text+0x9a0
+    sol_invoke_signed_c      hash 0xa22b9c85  sites: .text+0x2468
+PASS  every syscall hash resolves to a known Solana syscall: all resolved
+PASS  no indirect calls (callx)
+PASS  no heap allocator syscall (sol_alloc_free_)
+OK: binary audit passed

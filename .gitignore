@@ -1,0 +1,27 @@
+# Lean build output
+.lake/
+build/
+audit.txt
+
+# Rust test output
+target/
+tests/target/
+
+# Never commit keys or secrets
+*.json.key
+keys/
+*-keypair.json
+*.pem
+.env
+.env.*
+
+# Liquidation bot
+node_modules/
+keeper/keeper.json
+keeper/*.log
+keeper/keeper.out
+keeper/liquidations.txt
+keys-mainnet/
+keys-local/
+deploy/*-onchain.so
+deploy/*-deploy.log
