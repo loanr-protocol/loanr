@@ -29,13 +29,13 @@ The repository holds **389 machine-checked theorems** about the program's own co
 
 | | |
 |---|---|
-| Mainnet program | **Deploying soon.** Planned id `3r1UhB9X1UptGmX7vbVLw4MovTGEixGwfT8aqSqxuRbo` |
-| Market account | `BQtWMg3yi3JGe9LdVVZ6WbA6AY6B6GHkPKxpZ1V9YVSH` (created by `deploy/deploy.sh`) |
+| Mainnet program | **Live.** [`3r1UhB9X1UptGmX7vbVLw4MovTGEixGwfT8aqSqxuRbo`](https://solscan.io/account/3r1UhB9X1UptGmX7vbVLw4MovTGEixGwfT8aqSqxuRbo) |
+| Market account | [`BQtWMg3yi3JGe9LdVVZ6WbA6AY6B6GHkPKxpZ1V9YVSH`](https://solscan.io/account/BQtWMg3yi3JGe9LdVVZ6WbA6AY6B6GHkPKxpZ1V9YVSH) |
 | Build `build/loanr.so` | 29,144 bytes, SHA-256 `e9df355e044673e8e33c58b80bab2859d8c38730b11fb3e041b1e21ecd973249` |
 | Build, trailing zeros removed | 29,129 bytes, SHA-256 `2535fa06a1dfeaaa8899098cc92e9184ee69cbdc6b9ef038893747e8d3f3fdd1` |
 | Proofs | 389 theorems, 0 `sorryAx`; only `propext`, `Classical.choice`, `Quot.sound` |
 | Top theorem | `Loanr.Proofs.Final.loanr_solvency_final` |
-| Upgrade authority | Removed right after the launch checks; the freeze transaction is posted on [loanr.xyz/security](https://loanr.xyz/security/) |
+| Upgrade authority | **None (frozen).** On-chain bytes match the build above; check it live on [loanr.xyz/security](https://loanr.xyz/security/) |
 | Third-party audit | None yet |
 | Token | $LOANR, a meme token with no claim on the market. Contract posted on loanr.xyz and @useloanr at launch |
 
