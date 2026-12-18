@@ -2,7 +2,7 @@
 # Local rehearsal and lending tests on solana-test-validator (Agave 4.3.0). No mainnet transactions:
 # mainnet is only READ (feature set, USDC mint, Pyth SOL/USD and USDC/USD price accounts).
 #   deploy/run-local.sh <work dir>      (the work dir gets the ledgers and throwaway keys; delete it after)
-# 1. deploy.sh refuses without --i-have-gary-go
+# 1. deploy.sh refuses without --confirm-mainnet
 # 2. rehearsal: the real deploy.sh steps against a local validator with the mainnet feature set,
 #    first with an empty wallet (must stop and name the SOL it needs), then funded with exactly that
 # 3. lending walk-through (deploy/local-lending-test.mjs) with real and adjusted Pyth accounts

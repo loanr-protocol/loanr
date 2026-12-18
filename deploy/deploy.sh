@@ -3,7 +3,7 @@
 # deposit/withdraw check, then FREEZE the program (no upgrade authority, for ever) and check
 # the on-chain bytes equal the build.
 #
-#   deploy/deploy.sh --i-have-gary-go            mainnet (refuses to run without this flag)
+#   deploy/deploy.sh --confirm-mainnet            mainnet (refuses to run without this flag)
 #   deploy/deploy.sh --rehearse-local <rpc-url>  same steps on a LOCAL test validator; needs
 #                                                KEYS=<dir with program/market/sol-vault/usdc-vault.json>
 #                                                DEPLOYER=<throwaway keypair> in the environment
@@ -26,7 +26,7 @@ FEE_RESERVE=5000000                # 0.005 SOL for transaction and priority fees
 MODE=""; U=https://api.mainnet-beta.solana.com; LIVE=1; FREEZE=1; CU=50000
 while [ $# -gt 0 ]; do
   case "$1" in
-    --i-have-gary-go) MODE=mainnet ;;
+    --confirm-mainnet) MODE=mainnet ;;
     --rehearse-local) MODE=local; U=$2; shift ;;
     --rpc) U=$2; shift ;;
     --cu-price) CU=$2; shift ;;
@@ -35,7 +35,7 @@ while [ $# -gt 0 ]; do
     *) echo "unknown option $1"; exit 2 ;;
   esac; shift
 done
-[ -n "$MODE" ] || { echo "REFUSING: mainnet needs the explicit flag --i-have-gary-go (or use --rehearse-local <rpc>)"; exit 1; }
+[ -n "$MODE" ] || { echo "REFUSING: mainnet needs the explicit flag --confirm-mainnet (or use --rehearse-local <rpc>)"; exit 1; }
 
 GEN=$("$SOL" -u "$U" genesis-hash)
 if [ "$MODE" = mainnet ]; then
